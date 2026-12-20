@@ -1,1 +1,23 @@
-# jaipurpulse
+# JaipurPulse — Jaipur Demand Intelligence
+
+A Jaipur-first local demand and decision-support platform. People anywhere can use it to understand Jaipur; local market data and the provider network remain Jaipur/Rajasthan-focused.
+
+## Stack
+PHP 8.1+, HTML, CSS, Vanilla JavaScript and JSON flat files. No framework, SQL database or paid API dependency.
+
+## Deploy to Hostinger
+1. Upload the repository contents to the domain document root (normally `public_html/`).
+2. Enable PHP 8.1 or newer.
+3. Create a private folder named `jaipurpulse-private` one level above the document root. It must not be web-accessible.
+4. Copy `config.example.php` to `jaipurpulse-private/config.php`; set a password hash generated with PHP `password_hash('your-long-password', PASSWORD_DEFAULT)`.
+5. Ensure PHP can write to the private folder. See DEPLOYMENT.md.
+6. Open the homepage and submit a test requirement. Open `/admin/` to review it.
+
+## MVP capabilities
+- Six master categories, Jaipur locality selection and guided demand capture.
+- Anonymous demand signals stored separately from private contact requests.
+- Admin review dashboard; no automatic vendor broadcast.
+- Consumer details are never sold. A provider introduction requires separate, named-provider consent, which is not automated in this MVP.
+
+## Data integrity
+No local prices are fabricated. Market rates, forecasts and vendor rankings should only be published after adding dated, sourced and validated evidence. WhatsApp click-to-chat is not treated as proof that a message was sent or as identity verification.
