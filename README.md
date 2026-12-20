@@ -27,3 +27,10 @@ PHP 8.1+, HTML, CSS, Vanilla JavaScript and JSON flat files. No framework, SQL d
 
 ## Data integrity
 No local prices are fabricated. Market rates, forecasts and vendor rankings should only be published after adding dated, sourced and validated evidence. WhatsApp click-to-chat is not treated as proof that a message was sent or as identity verification.
+
+
+## Currency and business-impact editorial policy
+- All user-facing budgets, estimates, rate observations and commercial examples use Indian Rupees (₹ / INR). Do not display foreign-currency totals in the JaipurPulse consumer experience; any foreign benchmark must be explicitly converted to INR with source and conversion date.
+- Business Impact Intelligence is a sourced editorial briefing, not a generic news feed. Every published item must include the verified change, original source and publication date, affected sectors/geography, the business transmission mechanism, practical actions, confidence and time horizon.
+- Add items through the authenticated Intelligence Desk. Items remain pending until reviewed and only verified items appear publicly. Do not fabricate updates or publish speculative impact as fact.
+- Editorial cadence: review official and primary sources at least twice weekly; publish only when a material Jaipur/Rajasthan business implication is defensible. Recheck time-sensitive briefings and withdraw or label stale items.
