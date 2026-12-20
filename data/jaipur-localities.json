@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "Initial selectable localities; not a GIS boundary authority",
+  "last_reviewed": "2026-12-20",
+  "localities": [
+    "Mansarovar",
+    "Vaishali Nagar",
+    "Malviya Nagar",
+    "Jagatpura",
+    "Vaishali Nagar Extension",
+    "C-Scheme",
+    "Raja Park",
+    "Bani Park",
+    "Pratap Nagar",
+    "Sanganer",
+    "Jhotwara",
+    "Vidhyadhar Nagar",
+    "Tonk Road",
+    "Ajmer Road",
+    "Sitapura",
+    "Other Jaipur locality"
+  ]
+}
