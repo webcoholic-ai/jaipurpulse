@@ -36,6 +36,16 @@ $id=(string)($_POST['id']??'');$status=(string)($_POST['status']??'');if(!in_arr
 if($action==='rate_status'){
 $id=(string)($_POST['id']??'');$status=(string)($_POST['status']??'');if(!in_array($status,['verified','rejected','pending'],true))out(422,['ok'=>false,'error'=>'Invalid status.']);$path=$private.'/rate-observations.json';$rows=readRows($path);$found=false;foreach($rows as &$row){if(($row['id']??'')===$id){$row['validation_status']=$status;$row['verified_at']=$status==='verified'?$now:'';$row['verified_by']='admin';$row['confidence']=$status==='verified'?'medium':'low';$found=true;break;}}unset($row);if(!$found||!writeRows($path,$rows))out(404,['ok'=>false,'error'=>'Rate observation not found or could not be updated.']);out(200,['ok'=>true,'message'=>'Rate status updated.']);
 }
+if($action==='locality_fact_add'){
+$locality=clean((string)($_POST['locality']??''),140);$topic=clean((string)($_POST['topic']??''),100);$fact=clean((string)($_POST['fact']??''),1500);$source=clean((string)($_POST['source_name']??''),180);$url=clean((string)($_POST['source_url']??''),500);$date=(string)($_POST['source_date']??'');$notes=clean((string)($_POST['notes']??''),800);
+if($locality===''||$topic===''||$fact===''||$source===''||$date==='')out(422,['ok'=>false,'error'=>'Locality, topic, fact, source and source date are required.']);
+if($url!==''&&!preg_match('~^https?://~i',$url))out(422,['ok'=>false,'error'=>'Source URL must start with http:// or https://.']);
+$row=['id'=>'LOC-'.strtoupper(bin2hex(random_bytes(4))),'created_at'=>$now,'locality'=>$locality,'topic'=>$topic,'fact'=>$fact,'source_name'=>$source,'source_url'=>$url,'source_date'=>$date,'review_status'=>'pending','reviewed_at'=>'','reviewed_by'=>'','notes'=>$notes];
+if(!appendRow($private.'/locality-facts.json',$row))out(500,['ok'=>false,'error'=>'Could not save locality fact.']);out(200,['ok'=>true,'message'=>'Locality evidence saved as pending review.']);
+}
+if($action==='locality_fact_status'){
+$id=(string)($_POST['id']??'');$status=(string)($_POST['status']??'');if(!in_array($status,['verified','rejected','pending'],true))out(422,['ok'=>false,'error'=>'Invalid status.']);$path=$private.'/locality-facts.json';$rows=readRows($path);$found=false;foreach($rows as &$row){if(($row['id']??'')===$id){$row['review_status']=$status;$row['reviewed_at']=$status==='verified'?$now:'';$row['reviewed_by']='admin';$found=true;break;}}unset($row);if(!$found||!writeRows($path,$rows))out(404,['ok'=>false,'error'=>'Locality fact not found or could not be updated.']);out(200,['ok'=>true,'message'=>'Locality evidence status updated.']);
+}
 if($action==='consent_add'){
 $ref=clean((string)($_POST['requirement_ref']??''),50);$vendor=clean((string)($_POST['vendor_id']??''),50);$fields=isset($_POST['fields'])&&is_array($_POST['fields'])?array_values(array_intersect($_POST['fields'],['customer_name','phone','requirement','locality','budget_band','timeline'])):[];$channel=(string)($_POST['channel']??'');$approvedAt=clean((string)($_POST['approved_at']??''),80);$proof=clean((string)($_POST['proof']??''),1000);
 if($ref===''||$vendor===''||!$fields||$channel===''||$approvedAt===''||$proof==='')out(422,['ok'=>false,'error'=>'Requirement, named vendor, exact fields, consent channel, approval time and evidence are required.']);
