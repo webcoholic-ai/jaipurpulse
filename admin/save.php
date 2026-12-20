@@ -12,7 +12,7 @@ $private=dirname(__DIR__,2).DIRECTORY_SEPARATOR.'jaipurpulse-private';
 if(!is_dir($private)||!is_writable($private))out(500,['ok'=>false,'error'=>'Private storage is not writable.']);
 function readRows(string $path):array{if(!is_file($path))return[];$v=json_decode((string)file_get_contents($path),true);return is_array($v)?$v:[];}
 function writeRows(string $path,array $rows):bool{$fp=fopen($path,'c+');if(!$fp)return false;if(!flock($fp,LOCK_EX)){fclose($fp);return false;}rewind($fp);$ok=ftruncate($fp,0)&&fwrite($fp,json_encode($rows,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES))!==false&&fflush($fp);flock($fp,LOCK_UN);fclose($fp);@chmod($path,0600);return $ok;}
-function appendRow(string $path,array $row):bool{$rows=readRows($path);$rows[]=$row;return writeRows($path,$rows);}
+function appendRow(string $path,array $row):bool{$fp=fopen($path,'c+');if(!$fp)return false;if(!flock($fp,LOCK_EX)){fclose($fp);return false;}$raw=stream_get_contents($fp);$rows=$raw?json_decode($raw,true):[];if(!is_array($rows))$rows=[];$rows[]=$row;rewind($fp);$ok=ftruncate($fp,0)&&fwrite($fp,json_encode($rows,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES))!==false&&fflush($fp);flock($fp,LOCK_UN);fclose($fp);@chmod($path,0600);return $ok;}
 $action=(string)($_POST['action']??'');$now=gmdate('c');
 $categories=['home-property','education-career','business-digital','weddings-events','automotive-mobility','lifestyle-retail'];
 if($action==='vendor_add'){
@@ -44,4 +44,5 @@ $leads=readRows($private.'/private-leads.json');$leadExists=false;foreach($leads
 $row=['id'=>'CON-'.strtoupper(bin2hex(random_bytes(4))),'created_at'=>$now,'requirement_ref'=>$ref,'vendor_id'=>$vendor,'approved_fields'=>$fields,'consent_channel'=>$channel,'customer_approval_time'=>$approvedAt,'consent_evidence'=>$proof,'status'=>'active','withdrawn_at'=>'','recorded_by'=>'admin'];
 if(!appendRow($private.'/provider-consents.json',$row))out(500,['ok'=>false,'error'=>'Could not save consent record.']);out(200,['ok'=>true,'message'=>'Consent record saved. This records approval; it does not send data to the provider.']);
 }
+if($action==='consent_status'){$id=(string)($_POST['id']??'');$status=(string)($_POST['status']??'');if($status!=='withdrawn')out(422,['ok'=>false,'error'=>'Only withdrawal can be recorded here.']);$path=$private.'/provider-consents.json';$rows=readRows($path);$found=false;foreach($rows as &$row){if(($row['id']??'')===$id){$row['status']='withdrawn';$row['withdrawn_at']=$now;$found=true;break;}}unset($row);if(!$found||!writeRows($path,$rows))out(404,['ok'=>false,'error'=>'Consent record not found or could not be updated.']);out(200,['ok'=>true,'message'=>'Consent withdrawal recorded. Do not make further introductions under this consent.']);}
 out(400,['ok'=>false,'error'=>'Unknown action.']);
