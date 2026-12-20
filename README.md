@@ -34,3 +34,11 @@ No local prices are fabricated. Market rates, forecasts and vendor rankings shou
 - Business Impact Intelligence is a sourced editorial briefing, not a generic news feed. Every published item must include the verified change, original source and publication date, affected sectors/geography, the business transmission mechanism, practical actions, confidence and time horizon.
 - Add items through the authenticated Intelligence Desk. Items remain pending until reviewed and only verified items appear publicly. Do not fabricate updates or publish speculative impact as fact.
 - Editorial cadence: review official and primary sources at least twice weekly; publish only when a material Jaipur/Rajasthan business implication is defensible. Recheck time-sensitive briefings and withdraw or label stale items.
+
+
+## Vendor Studio microsites
+- Verified vendors can have a personalised public one-page website at `/p/{slug}`. The same six-category taxonomy drives category-specific content labels, page narrative and conversion sections.
+- Microsites are private/draft by default. An admin must save the vendor profile, verify the vendor and explicitly publish the page.
+- Public profile content includes positioning, about, services, selected project imagery, factual proof points, service areas and FAQs. WhatsApp contact is shown only when the vendor's public number is explicitly entered in the profile.
+- Do not fabricate reviews, ratings, credentials, client logos, awards, project results or service guarantees. Vendor-supplied media and claims must be authorised and reviewed.
+- SEO foundations include unique titles/descriptions, canonical URLs, Open Graph metadata, breadcrumb and category-appropriate LocalBusiness structured data. Search visibility is not guaranteed; content quality, links, performance and real-world reputation still matter.
