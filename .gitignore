@@ -1,0 +1,6 @@
+# Local secrets and runtime data
+.env
+config.local.php
+jaipurpulse-private/
+*.log
+.DS_Store
