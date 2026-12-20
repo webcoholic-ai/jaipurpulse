@@ -57,3 +57,10 @@ See `docs/rate-evidence-policy.md`. Public locality facts are displayed only aft
 - No automatic follow-up, email, SMS or WhatsApp messages.
 - Locality list is an initial Jaipur list, not an official GIS boundary dataset.
 - The JSON store is appropriate for a small pilot, not high-concurrency production. Move to a transactional database when volume and concurrent writes justify it.
+
+
+## Vendor microsites
+- Enable Apache `mod_rewrite` so `/p/{slug}` resolves to `vendor.php`.
+- Create and verify the vendor record in `/admin/`, then complete its Vendor Studio profile. Set an explicit public WhatsApp number only with the vendor's approval.
+- Review image rights, business claims, service areas and FAQs. Verify the vendor before publishing. Preview the page at `/p/{slug}`.
+- Images should be compressed WebP/AVIF where possible, use stable HTTPS URLs, and have descriptive alt text. Avoid stock images that misrepresent actual work.
