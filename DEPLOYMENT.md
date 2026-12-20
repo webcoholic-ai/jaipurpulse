@@ -16,7 +16,16 @@ php -r "echo password_hash('use-a-long-unique-password', PASSWORD_DEFAULT), PHP_
 ```
 Do not commit the real config or password to GitHub. The admin page is `/admin/`.
 
-## 4. Test
+## 4. Admin intelligence desk
+- Open `/admin/` and sign in.
+- Add a vendor record with discovery source and verification evidence; it starts as pending.
+- Review the evidence and update its status. Do not use verified as a generic quality guarantee.
+- Add rate observations with date, unit, specification, source and inclusions; they start pending.
+- Review observations before any future publication. A single quotation is not a market average.
+- Record a named-provider consent only after the customer has affirmatively approved the specific provider and exact fields. The record does not send data.
+- Runtime data is written under `jaipurpulse-private/`: `vendors.json`, `rate-observations.json`, `provider-consents.json`.
+
+## 5. Test
 - Open the homepage on desktop and mobile.
 - Submit an anonymous requirement and verify the success reference.
 - Submit an assistance request with a test number and explicit contact permission.
