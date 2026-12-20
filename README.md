@@ -15,6 +15,10 @@ PHP 8.1+, HTML, CSS, Vanilla JavaScript and JSON flat files. No framework, SQL d
 
 ## MVP capabilities
 - Six master categories, Jaipur locality selection and guided demand capture.
+- Free project planner and input-driven project, solar-generation and quote-comparison calculators.
+- Private vendor intelligence register with evidence notes and verification status.
+- Private Jaipur rate-observation register with source, date, scope and review status.
+- Named-provider consent log for recording exact approved fields; it does not send data automatically.
 - Anonymous demand signals stored separately from private contact requests.
 - Admin review dashboard; no automatic vendor broadcast.
 - Consumer details are never sold. A provider introduction requires separate, named-provider consent, which is not automated in this MVP.
