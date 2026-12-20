@@ -2,4 +2,3 @@ User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Allow: /
-Sitemap: https://jaipurpulse.in/sitemap.xml
