@@ -18,12 +18,14 @@ Do not commit the real config or password to GitHub. The admin page is `/admin/`
 
 ## 4. Admin intelligence desk
 - Open `/admin/` and sign in.
+- Open `/tools/planner.php` and `/tools/calculators.php` to test the public planning tools.
+- Open `/localities.php`; it should show no evidence cards until you approve sourced locality facts in admin.
 - Add a vendor record with discovery source and verification evidence; it starts as pending.
 - Review the evidence and update its status. Do not use verified as a generic quality guarantee.
 - Add rate observations with date, unit, specification, source and inclusions; they start pending.
 - Review observations before any future publication. A single quotation is not a market average.
 - Record a named-provider consent only after the customer has affirmatively approved the specific provider and exact fields. The record does not send data.
-- Runtime data is written under `jaipurpulse-private/`: `vendors.json`, `rate-observations.json`, `provider-consents.json`.
+- Runtime data is written under `jaipurpulse-private/`: `vendors.json`, `rate-observations.json`, `locality-facts.json`, `provider-consents.json` and demand/lead files.
 
 ## 5. Test
 - Open the homepage on desktop and mobile.
@@ -45,6 +47,9 @@ Do not commit the real config or password to GitHub. The admin page is `/admin/`
 - Add a retention/deletion process for private leads and publish a privacy notice, terms and contact details.
 - Review applicable Indian privacy and consumer-protection obligations before collecting personal data at scale.
 - The current admin uses a password hash and PHP session; restrict the admin path further at hosting level if available. Add MFA or hosting-level access protection before storing substantial lead volume.
+
+## Evidence publication policy
+See `docs/rate-evidence-policy.md`. Public locality facts are displayed only after review. Rate observations remain private and are not presented as public market averages in this release. Calculators use visitor-entered rates and assumptions only.
 
 ## Known MVP limitations
 - No automatic WhatsApp verification; a submitted mobile number is user-provided.
